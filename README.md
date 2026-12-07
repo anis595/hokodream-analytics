@@ -2,19 +2,24 @@
 
 > **Projet fil rouge Data Analyst** — Python · SQL · PostgreSQL · Streamlit · Power BI
 
-**FR** — Construction progressive d'un pipeline d'analyse des performances de contenus Instagram pour HOKODREAM (vidéo / drone FPV), avec une version de démonstration indépendante des autorisations Meta.
+**FR** — Projet portfolio pour analyser les performances des contenus Instagram de HOKODREAM (vidéo / drone FPV). Le collecteur Python récupère déjà les métadonnées des publications sur plusieurs pages via l’API officielle.
 
-**EN** — An evolving data analytics portfolio project: ingest, validate, transform, store and visualize social media performance data. Includes a synthetic-data demo path independent of Instagram API access.
+**EN** — A data analytics portfolio project for HOKODREAM’s Instagram content. A Python client already collects paginated post metadata. Storage, dashboards and a synthetic-data demo are planned.
 
-## Statut réel du projet
+## État du projet
 
-**Sprint 1 — Initialisation.** Le dépôt contient la structure, le cahier des charges et un test de vérification de l'installation. **Il ne contient pas encore de collecteur Instagram, de base PostgreSQL, de pipeline analytique ni de dashboard fonctionnel.** Ces éléments seront développés et testés progressivement.
+**Disponible dans le dépôt**
+
+- [Collecteur Python](src/hokodream_analytics/instagram_client.py) : récupère l’identifiant, le type et la date de publication via l’API Instagram. Il suit les liens de pagination et rassemble les publications dans une seule liste.
+- [Test automatisé de pagination](tests/test_instagram_client.py) : simule deux pages et vérifie que les cinq publications sont récupérées, sans appel réseau ni jeton réel.
+
+**À venir** : valider les métriques d’engagement accessibles, transformer les données, les stocker dans PostgreSQL et construire les tableaux de bord Streamlit et Power BI. Une démo sur données synthétiques est prévue pour présenter le projet sans accès à l’API.
 
 ## Problème métier
 
 Quels types de contenus HOKODREAM produisent de l'engagement ? Comment comparer les Reels, photos et autres publications sans interpréter à tort des métriques incomplètes ou des publications d'âges différents ?
 
-Les métriques accessibles seront confirmées **après** un premier test avec l'API officielle. Les données de démonstration seront toujours identifiées comme synthétiques.
+Le collecteur récupère actuellement des métadonnées, pas des métriques d’engagement. Les données de démonstration seront identifiées comme synthétiques.
 
 ## Architecture cible
 
@@ -27,11 +32,11 @@ Données démo / CSV ───────────┘                       
                                                                          └─> Power BI Desktop
 ```
 
-Cette architecture est une **cible**, pas une fonctionnalité déjà livrée.
+Ce schéma décrit l’architecture cible. À ce stade, seule la collecte Instagram est implémentée.
 
 ## Démarrage sur Windows
 
-Prérequis : **Git**, **Python 3.12 ou 3.13** (version recommandée à vérifier avec la formation), **VS Code**. PostgreSQL sera installé lorsqu'on abordera la base de données.
+Prérequis : **Git**, **Python 3.12 ou plus récent**, **VS Code**. PostgreSQL sera installé lorsqu'on abordera la base de données.
 
 ```powershell
 cd hokodream-analytics
@@ -41,7 +46,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pytest
 ```
 
-Si `py -3.12` n'est pas disponible, vérifie la version installée avec `py -0p`, puis adapte la commande. Le premier test ne valide que la structure et l'import du package, **pas** le traitement de données.
+Si `py -3.12` n'est pas disponible, vérifie la version installée avec `py -0p`, puis adapte la commande. Le test de pagination peut être exécuté sans identifiants Instagram.
 
 Voir [`docs/INSTALLATION_WINDOWS.md`](docs/INSTALLATION_WINDOWS.md) pour publier le dépôt sur GitHub et les commandes exactes.
 
@@ -59,8 +64,7 @@ Voir [`docs/INSTALLATION_WINDOWS.md`](docs/INSTALLATION_WINDOWS.md) pour publier
 - Objectif de démarrage : **0 € de dépenses supplémentaires**.
 - Aucun token, mot de passe, fichier `.env` réel ou donnée sensible ne doit être versionné.
 - Seules des données synthétiques et autorisées seront rendues publiques.
-- Accès API Meta : **non encore validé**. Les fonctionnalités Instagram sont conditionnelles.
-- Démonstration Streamlit et rapport Power BI : **non encore développés**.
+- La collecte réelle nécessite un jeton Instagram valide, fourni via la variable d’environnement `INSTAGRAM_ACCESS_TOKEN`.
 - Ce dépôt n'inclut pas de licence open source pour le moment : le choix sera fait explicitement avant toute réutilisation par des tiers.
 
 ## Objectif portfolio
